@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 Deutsch – Hören</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#eee9e0;--paper:#faf8f4;--white:#ffffff;--ink:#18140e;--mid:#5c5040;
+    --rule:#cdc0a8;--accent:#1a3a5c;--accent2:#2a5a8c;--gold:#a07808;--shadow:rgba(24,20,14,.10);
+    --ok-bg:#d6edd8;--ok-brd:#5aaa60;--ok-txt:#154a1a;
+    --err-bg:#f7d8d4;--err-brd:#d06050;--err-txt:#6e1a10;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.75}
+
+  /* TOP NAV */
+  .top-nav{background:var(--ink);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .top-nav-inner{max-width:960px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;gap:8px}
+  .nav-brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+  .nav-btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+  .nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* HEADER */
+  header{background:var(--accent);color:#fff;text-align:center;padding:54px 24px 42px;position:relative;overflow:hidden}
+  header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px)}
+  header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),#80b8e0,var(--gold))}
+  .hdr-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  header h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;line-height:1.05}
+  header h1 em{font-style:italic;color:#80c8f0}
+  .hdr-rule{width:48px;height:2px;background:var(--gold);margin:18px auto}
+  .hdr-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+  /* WRAP */
+  .wrap{max-width:960px;margin:0 auto;padding:44px 20px 80px}
+
+  /* SECTION */
+  .sec{background:var(--white);border:1px solid var(--rule);border-left:5px solid var(--accent);margin-bottom:44px;padding:36px 42px;box-shadow:0 3px 20px var(--shadow)}
+  @media(max-width:620px){.sec{padding:22px 16px}}
+  .sec-kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;font-weight:600}
+  .sec-title{font-family:'Libre Baskerville',serif;font-size:1.65rem;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:18px}
+  .sec-time{font-size:12px;color:var(--mid);margin-bottom:20px;font-style:italic}
+
+  /* INSTR */
+  .instr{background:#e8eef6;border-left:3px solid var(--accent);padding:13px 18px;font-size:13.5px;color:#0e1e38;margin-bottom:24px;line-height:1.65}
+  .instr p+p{margin-top:5px}
+
+  /* AUDIO */
+  .audio-wrap{background:var(--paper);border:1px solid var(--rule);padding:12px 20px;margin-bottom:22px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mid)}
+  .audio-wrap audio{flex:1;height:36px}
+  .audio-label{font-weight:600;white-space:nowrap;color:var(--accent)}
+
+  /* EXAMPLE */
+  .example-row{background:#e8eef6;border:1px dashed var(--rule);padding:10px 16px;font-size:13.5px;color:#0e1e38;margin-bottom:18px}
+  .example-row strong{color:var(--accent2)}
+
+  /* QUESTION BLOCK */
+  .qb{border-bottom:1px solid #ebe3d4;padding:16px 0}
+  .qb:last-child{border-bottom:none}
+  .qnum{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:5px}
+  .qtext{font-weight:500;margin-bottom:11px;font-size:15px}
+
+  /* RF OPTIONS */
+  .opts-rf{display:flex;gap:10px;flex-wrap:wrap}
+  .opt-rf{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--rule);padding:7px 20px;cursor:pointer;font-size:14px;font-weight:500;transition:background .15s,border-color .15s;border-radius:2px;user-select:none}
+  .opt-rf:hover{background:#dce8f2;border-color:#80a8c8}
+  .opt-rf input{accent-color:var(--accent)}
+
+  /* MC OPTIONS */
+  .opts-mc{display:flex;flex-direction:column;gap:8px}
+  .opt-mc{display:flex;align-items:flex-start;gap:9px;background:var(--paper);border:1px solid var(--rule);padding:9px 16px;cursor:pointer;font-size:14px;transition:background .15s,border-color .15s;border-radius:2px;user-select:none;line-height:1.5}
+  .opt-mc:hover{background:#dce8f2;border-color:#80a8c8}
+  .opt-mc input{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
+
+  /* PERSON OPTIONS */
+  .opts-person{display:flex;gap:8px;flex-wrap:wrap}
+  .opt-person{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--rule);padding:7px 16px;cursor:pointer;font-size:13.5px;font-weight:500;transition:background .15s,border-color .15s;border-radius:2px;user-select:none}
+  .opt-person:hover{background:#dce8f2;border-color:#80a8c8}
+  .opt-person input{accent-color:var(--accent)}
+
+  /* RESULT HIGHLIGHTS */
+  .q-badge{font-size:12px;font-weight:600;margin-top:9px;padding:4px 11px;display:inline-block}
+  .q-badge.ok{background:var(--ok-bg);color:var(--ok-txt);border:1px solid var(--ok-brd)}
+  .q-badge.err{background:var(--err-bg);color:var(--err-txt);border:1px solid var(--err-brd)}
+  .opt-rf.ok-ans,.opt-mc.ok-ans,.opt-person.ok-ans{background:var(--ok-bg)!important;border-color:var(--ok-brd)!important;color:var(--ok-txt)!important}
+  .opt-rf.err-ans,.opt-mc.err-ans,.opt-person.err-ans{background:var(--err-bg)!important;border-color:var(--err-brd)!important;color:var(--err-txt)!important}
+
+  /* DIVIDER between pairs */
+  .pair-divider{height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent);margin:4px 0}
+
+  /* SUBMIT */
+  .submit-area{text-align:center;margin:52px 0 20px}
+  .btn-sub{background:var(--accent);color:#fff;border:none;padding:18px 58px;font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 4px 20px rgba(26,58,92,.3)}
+  .btn-sub:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-sub:disabled{background:#555;cursor:default;transform:none}
+
+  /* RESULTS */
+  #results{display:none}
+  #results.visible{display:block}
+  .res-header{background:var(--accent);color:#fff;text-align:center;padding:44px 24px 36px;margin-bottom:28px}
+  .res-header h2{font-family:'Libre Baskerville',serif;font-size:1.9rem;margin-bottom:10px}
+  .score-big{font-family:'Libre Baskerville',serif;font-size:4rem;font-weight:700;color:#80c8f0;line-height:1}
+  .score-lbl{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:960px;margin:0 auto 40px;padding:0 20px}
+  .sc-card{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--gold);padding:18px;text-align:center;box-shadow:0 2px 8px var(--shadow)}
+  .sc-card .scc-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:5px}
+  .sc-card .scc-val{font-family:'Libre Baskerville',serif;font-size:1.7rem;font-weight:700}
+  .sc-card .scc-max{font-size:12px;color:#a09080}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <span class="nav-brand">B2 Deutsch · Einstufungstest</span>
+    <div class="nav-links">
+      <a class="nav-btn" href="index.html">📖 Lesen</a>
+      <a class="nav-btn" href="schreiben.html">✍️ Schreiben</a>
+      <a class="nav-btn" href="grammatik.html">🔤 Grammatik</a>
+      <a class="nav-btn" href="wortschatz.html">📚 Wortschatz</a>
+      <a class="nav-btn active" href="horen.html">🎧 Hören</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <p class="hdr-kicker">Einstufungstest · Seviye Belirleme · Hören</p>
+  <h1>Deutsch <em>B2</em></h1>
+  <div class="hdr-rule"></div>
+  <p class="hdr-sub">Hörverstehen · Dinleme Anlama</p>
+</header>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════
+     TEIL 1 – Fünf Gespräche (Aufgaben 1–10)
+════════════════════════════════════════════ -->
+<div class="sec" id="sec-t1">
+  <p class="sec-kicker">Hören · Teil 1</p>
+  <h2 class="sec-title">Fünf Gespräche und Äußerungen</h2>
+  <p class="sec-time">⏱ Sie hören jeden Text einmal. Zu jedem Text lösen Sie zwei Aufgaben.</p>
+
+  <div class="instr">
+    <p>Sie hören fünf Gespräche und Äußerungen. Sie hören jeden Text <strong>einmal</strong>.</p>
+    <p>Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.</p>
+  </div>
+
+  <div class="audio-wrap">
+    <span class="audio-label">🔊 Teil 1:</span>
+    <audio controls>
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp4" type="video/mp4">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp3" type="audio/mpeg">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.m4a" type="audio/mp4">
+        Ihr Browser unterstützt kein Audio.
+      </audio>
+  </div>
+
+  <div class="example-row">
+    <strong>Beispiel 0:</strong> Die Frau fragt nach Freizeitaktivitäten im Sommer. → <strong>Richtig</strong><br>
+    <strong>Beispiel 02:</strong> Für die Angebote, die etwas kosten, muss man sich … → <strong>c (persönlich anmelden)</strong>
+  </div>
+
+  <!-- Gespräch 1 – Aufgaben 1 & 2 -->
+  <div class="qb" id="qblock-h1">
+    <p class="qnum">Aufgabe 1 — Gespräch 1</p>
+    <p class="qtext">Die Frau spricht darüber, warum sie sich für Literatur interessiert.</p>
+    <div class="opts-rf">
+      <label class="opt-rf"><input type="radio" name="h1" value="R"> Richtig</label>
+      <label class="opt-rf"><input type="radio" name="h1" value="F"> Falsch</label>
+    </div>
+  </div>
+
+  <div class="qb" id="qblock-h2">
+    <p class="qnum">Aufgabe 2 — Gespräch 1</p>
+    <p class="qtext">Welche Meinung hat die Frau über das Lesen?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h2" value="a"> a &nbsp; Zum Romanlesen braucht sie ihre Fantasie.</label>
+      <label class="opt-mc"><input type="radio" name="h2" value="b"> b &nbsp; Sie hat oft zu wenig Zeit, sich eigene Gedanken zu machen.</label>
+      <label class="opt-mc"><input type="radio" name="h2" value="c"> c &nbsp; Was sie gelesen hat, bleibt nicht lang im Gedächtnis.</label>
+    </div>
+  </div>
+
+  <div class="pair-divider"></div>
+
+  <!-- Gespräch 2 – Aufgaben 3 & 4 -->
+  <div class="qb" id="qblock-h3">
+    <p class="qnum">Aufgabe 3 — Gespräch 2</p>
+    <p class="qtext">Die Frau berichtet über die Zahlungsmoral in vielen Ländern.</p>
+    <div class="opts-rf">
+      <label class="opt-rf"><input type="radio" name="h3" value="R"> Richtig</label>
+      <label class="opt-rf"><input type="radio" name="h3" value="F"> Falsch</label>
+    </div>
+  </div>
+
+  <div class="qb" id="qblock-h4">
+    <p class="qnum">Aufgabe 4 — Gespräch 2</p>
+    <p class="qtext">Was wird immer seltener gemacht?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h4" value="a"> a &nbsp; Im Internet eingekauft.</label>
+      <label class="opt-mc"><input type="radio" name="h4" value="b"> b &nbsp; Geld gewechselt.</label>
+      <label class="opt-mc"><input type="radio" name="h4" value="c"> c &nbsp; Mit Bargeld bezahlt.</label>
+    </div>
+  </div>
+
+  <div class="pair-divider"></div>
+
+  <!-- Gespräch 3 – Aufgaben 5 & 6 -->
+  <div class="qb" id="qblock-h5">
+    <p class="qnum">Aufgabe 5 — Gespräch 3</p>
+    <p class="qtext">Die Frau hat ein Praktikum bei einem Gericht gemacht.</p>
+    <div class="opts-rf">
+      <label class="opt-rf"><input type="radio" name="h5" value="R"> Richtig</label>
+      <label class="opt-rf"><input type="radio" name="h5" value="F"> Falsch</label>
+    </div>
+  </div>
+
+  <div class="qb" id="qblock-h6">
+    <p class="qnum">Aufgabe 6 — Gespräch 3</p>
+    <p class="qtext">Die Frau fand ihre Aufgaben …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h6" value="a"> a &nbsp; wie zum Beispiel Kaffee kochen unangenehm.</label>
+      <label class="opt-mc"><input type="radio" name="h6" value="b"> b &nbsp; nützlich für ihr Studium.</label>
+      <label class="opt-mc"><input type="radio" name="h6" value="c"> c &nbsp; für ihre berufliche Tätigkeit sehr hilfreich.</label>
+    </div>
+  </div>
+
+  <div class="pair-divider"></div>
+
+  <!-- Gespräch 4 – Aufgaben 7 & 8 -->
+  <div class="qb" id="qblock-h7">
+    <p class="qnum">Aufgabe 7 — Gespräch 4</p>
+    <p class="qtext">Der Mann berichtet über Sicherheit im Straßenverkehr.</p>
+    <div class="opts-rf">
+      <label class="opt-rf"><input type="radio" name="h7" value="R"> Richtig</label>
+      <label class="opt-rf"><input type="radio" name="h7" value="F"> Falsch</label>
+    </div>
+  </div>
+
+  <div class="qb" id="qblock-h8">
+    <p class="qnum">Aufgabe 8 — Gespräch 4</p>
+    <p class="qtext">Nummernschilder bei Fahrrädern …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h8" value="a"> a &nbsp; lehnen Experten ab.</label>
+      <label class="opt-mc"><input type="radio" name="h8" value="b"> b &nbsp; halten Experten für eine gute Idee.</label>
+      <label class="opt-mc"><input type="radio" name="h8" value="c"> c &nbsp; möchten Experten ausprobieren.</label>
+    </div>
+  </div>
+
+  <div class="pair-divider"></div>
+
+  <!-- Gespräch 5 – Aufgaben 9 & 10 -->
+  <div class="qb" id="qblock-h9">
+    <p class="qnum">Aufgabe 9 — Gespräch 5</p>
+    <p class="qtext">Die beiden Freunde unterhalten sich über einen Professor.</p>
+    <div class="opts-rf">
+      <label class="opt-rf"><input type="radio" name="h9" value="R"> Richtig</label>
+      <label class="opt-rf"><input type="radio" name="h9" value="F"> Falsch</label>
+    </div>
+  </div>
+
+  <div class="qb" id="qblock-h10">
+    <p class="qnum">Aufgabe 10 — Gespräch 5</p>
+    <p class="qtext">Die beiden Freunde brauchen noch ein Thema für …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h10" value="a"> a &nbsp; eine Präsentation.</label>
+      <label class="opt-mc"><input type="radio" name="h10" value="b"> b &nbsp; einen Aufsatz.</label>
+      <label class="opt-mc"><input type="radio" name="h10" value="c"> c &nbsp; eine Seminararbeit.</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEIL 2 – Interview (Aufgaben 11–16)
+════════════════════════════════════════════ -->
+<div class="sec" id="sec-t2">
+  <p class="sec-kicker">Hören · Teil 2</p>
+  <h2 class="sec-title">Interview: Zukunft der Ernährung</h2>
+  <p class="sec-time">⏱ Sie hören den Text zweimal.</p>
+
+  <div class="instr">
+    <p>Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Wissenschaft.</p>
+    <p>Sie hören den Text <strong>zweimal</strong>. Wählen Sie bei jeder Aufgabe die richtige Lösung.</p>
+  </div>
+
+  <div class="audio-wrap">
+    <span class="audio-label">🔊 Teil 2:</span>
+    <audio controls>
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp4" type="video/mp4">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp3" type="audio/mpeg">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.m4a" type="audio/mp4">
+        Ihr Browser unterstützt kein Audio.
+      </audio>
+  </div>
+
+  <!-- Q11 -->
+  <div class="qb" id="qblock-h11">
+    <p class="qnum">Aufgabe 11</p>
+    <p class="qtext">Frau Neuhaus findet es für unsere zukünftige Ernährung wichtig …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h11" value="a"> a &nbsp; an die Konsequenzen unserer Entscheidung zu denken.</label>
+      <label class="opt-mc"><input type="radio" name="h11" value="b"> b &nbsp; uns mit Fleisch und Fisch zu ernähren.</label>
+      <label class="opt-mc"><input type="radio" name="h11" value="c"> c &nbsp; mehr Erbsen und Sojabohnen zu essen.</label>
+    </div>
+  </div>
+  <!-- Q12 -->
+  <div class="qb" id="qblock-h12">
+    <p class="qnum">Aufgabe 12</p>
+    <p class="qtext">Was ist die Ursache für wachsenden Fleischkonsum?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h12" value="a"> a &nbsp; Die Fleischproduktion ist gestiegen.</label>
+      <label class="opt-mc"><input type="radio" name="h12" value="b"> b &nbsp; Die Weltbevölkerung ist gewachsen.</label>
+      <label class="opt-mc"><input type="radio" name="h12" value="c"> c &nbsp; Mehr Menschen haben genug Geld für Fleisch.</label>
+    </div>
+  </div>
+  <!-- Q13 -->
+  <div class="qb" id="qblock-h13">
+    <p class="qnum">Aufgabe 13</p>
+    <p class="qtext">Warum sehen viele in Insekten eine Alternative zu Fleisch?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h13" value="a"> a &nbsp; Sie lassen sich gut zu Schokolade verarbeiten.</label>
+      <label class="opt-mc"><input type="radio" name="h13" value="b"> b &nbsp; Es gibt viele Zubereitungsarten.</label>
+      <label class="opt-mc"><input type="radio" name="h13" value="c"> c &nbsp; Sie schmecken wie Hähnchenfleisch.</label>
+    </div>
+  </div>
+  <!-- Q14 -->
+  <div class="qb" id="qblock-h14">
+    <p class="qnum">Aufgabe 14</p>
+    <p class="qtext">In einigen Ländern isst man heutzutage Insekten, weil …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h14" value="a"> a &nbsp; dort Viehbetriebe nicht rentabel sind.</label>
+      <label class="opt-mc"><input type="radio" name="h14" value="b"> b &nbsp; es dort schon länger üblich ist.</label>
+      <label class="opt-mc"><input type="radio" name="h14" value="c"> c &nbsp; es dort viele verschiedene Insekten gibt.</label>
+    </div>
+  </div>
+  <!-- Q15 -->
+  <div class="qb" id="qblock-h15">
+    <p class="qnum">Aufgabe 15</p>
+    <p class="qtext">Was ist der Vorteil einer Landwirtschaft in städtischen Gebieten?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h15" value="a"> a &nbsp; Der Wasserverbrauch sinkt.</label>
+      <label class="opt-mc"><input type="radio" name="h15" value="b"> b &nbsp; Man spart Strom.</label>
+      <label class="opt-mc"><input type="radio" name="h15" value="c"> c &nbsp; Sie ist für alle Nutzpflanzen geeignet.</label>
+    </div>
+  </div>
+  <!-- Q16 -->
+  <div class="qb" id="qblock-h16">
+    <p class="qnum">Aufgabe 16</p>
+    <p class="qtext">Was bedeutet „individualisierte Landwirtschaft"?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h16" value="a"> a &nbsp; Die Produktion passt sich an das einzelne Tier an.</label>
+      <label class="opt-mc"><input type="radio" name="h16" value="b"> b &nbsp; Computer zeigen an, wie viel Milch eine Kuh gegeben hat.</label>
+      <label class="opt-mc"><input type="radio" name="h16" value="c"> c &nbsp; Die Qualität der Milchprodukte steigt.</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEIL 3 – Personen zuordnen (Aufgaben 17–22)
+════════════════════════════════════════════ -->
+<div class="sec" id="sec-t3">
+  <p class="sec-kicker">Hören · Teil 3</p>
+  <h2 class="sec-title">Gespräch: Alternative Wohnformen</h2>
+  <p class="sec-time">⏱ Sie hören den Text einmal. Wer sagt das?</p>
+
+  <div class="instr">
+    <p>Sie hören ein Gespräch mit mehreren Personen über alternative Wohnformen.</p>
+    <p>Sie hören den Text <strong>einmal</strong>. Wählen Sie bei jeder Aufgabe: <strong>Wer sagt das?</strong></p>
+  </div>
+
+  <div class="audio-wrap">
+    <span class="audio-label">🔊 Teil 3:</span>
+    <audio controls>
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp4" type="video/mp4">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp3" type="audio/mpeg">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.m4a" type="audio/mp4">
+        Ihr Browser unterstützt kein Audio.
+      </audio>
+  </div>
+
+  <div class="example-row">
+    <strong>Beispiel 0:</strong> In deutschen Großstädten spielen alternative Wohnformen eine Rolle. → <strong>a (Moderator)</strong>
+  </div>
+
+  <!-- Q17 -->
+  <div class="qb" id="qblock-h17">
+    <p class="qnum">Aufgabe 17</p>
+    <p class="qtext">Er/Sie lebt aus finanziellen Gründen mit anderen zusammen.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h17" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h17" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h17" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+  <!-- Q18 -->
+  <div class="qb" id="qblock-h18">
+    <p class="qnum">Aufgabe 18</p>
+    <p class="qtext">Eine WG-Wohnung sollte auch Raum zum Alleinsein bieten.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h18" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h18" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h18" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+  <!-- Q19 -->
+  <div class="qb" id="qblock-h19">
+    <p class="qnum">Aufgabe 19</p>
+    <p class="qtext">Es ist schön, Gesprächspartner in der Nähe zu haben.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h19" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h19" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h19" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+  <!-- Q20 -->
+  <div class="qb" id="qblock-h20">
+    <p class="qnum">Aufgabe 20</p>
+    <p class="qtext">Wohngemeinschaften für Menschen verschiedenen Alters sind neu.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h20" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h20" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h20" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+  <!-- Q21 -->
+  <div class="qb" id="qblock-h21">
+    <p class="qnum">Aufgabe 21</p>
+    <p class="qtext">Wohngemeinschaften können für die Bewohner nützlich sein.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h21" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h21" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h21" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+  <!-- Q22 -->
+  <div class="qb" id="qblock-h22">
+    <p class="qnum">Aufgabe 22</p>
+    <p class="qtext">Wohngemeinschaften sind für Senioren passender als für Studenten.</p>
+    <div class="opts-person">
+      <label class="opt-person"><input type="radio" name="h22" value="a"> a &nbsp; Moderator</label>
+      <label class="opt-person"><input type="radio" name="h22" value="b"> b &nbsp; Frau Gerster</label>
+      <label class="opt-person"><input type="radio" name="h22" value="c"> c &nbsp; Frau Lücke</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEIL 4 – Vortrag (Aufgaben 23–30)
+════════════════════════════════════════════ -->
+<div class="sec" id="sec-t4">
+  <p class="sec-kicker">Hören · Teil 4</p>
+  <h2 class="sec-title">Vortrag: Bessere Arbeitstechniken</h2>
+  <p class="sec-time">⏱ Sie hören den Text zweimal.</p>
+
+  <div class="instr">
+    <p>Sie hören einen kurzen Vortrag. Der Redner spricht über das Thema <strong>„Bessere Arbeitstechniken"</strong>.</p>
+    <p>Sie hören den Text <strong>zweimal</strong>. Wählen Sie bei jeder Aufgabe die richtige Lösung.</p>
+  </div>
+
+  <div class="audio-wrap">
+    <span class="audio-label">🔊 Teil 4:</span>
+    <audio controls>
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp4" type="video/mp4">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.mp3" type="audio/mpeg">
+        <source src="b2_modellsatz_rahmen_erwachsene-v110.m4a" type="audio/mp4">
+        Ihr Browser unterstützt kein Audio.
+      </audio>
+  </div>
+
+  <!-- Q23 -->
+  <div class="qb" id="qblock-h23">
+    <p class="qnum">Aufgabe 23</p>
+    <p class="qtext">Es dauert mehr als 20 Minuten, …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h23" value="a"> a &nbsp; nach einer Störung umzuschalten.</label>
+      <label class="opt-mc"><input type="radio" name="h23" value="b"> b &nbsp; eine Aufgabe zu erledigen.</label>
+      <label class="opt-mc"><input type="radio" name="h23" value="c"> c &nbsp; sich in eine neue Aufgabe einzuarbeiten.</label>
+    </div>
+  </div>
+  <!-- Q24 -->
+  <div class="qb" id="qblock-h24">
+    <p class="qnum">Aufgabe 24</p>
+    <p class="qtext">Was meint Herr Kinigard mit „leeren Kalorien"?</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h24" value="a"> a &nbsp; Inhaltslose Dinge.</label>
+      <label class="opt-mc"><input type="radio" name="h24" value="b"> b &nbsp; Informationen, die nicht relevant sind.</label>
+      <label class="opt-mc"><input type="radio" name="h24" value="c"> c &nbsp; Dinge, die sehr komplex sind.</label>
+    </div>
+  </div>
+  <!-- Q25 -->
+  <div class="qb" id="qblock-h25">
+    <p class="qnum">Aufgabe 25</p>
+    <p class="qtext">Der Versuch, konzentriert zu arbeiten, …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h25" value="a"> a &nbsp; ist erfolgversprechend.</label>
+      <label class="opt-mc"><input type="radio" name="h25" value="b"> b &nbsp; macht glücklich.</label>
+      <label class="opt-mc"><input type="radio" name="h25" value="c"> c &nbsp; strengt an.</label>
+    </div>
+  </div>
+  <!-- Q26 -->
+  <div class="qb" id="qblock-h26">
+    <p class="qnum">Aufgabe 26</p>
+    <p class="qtext">Mehrere Dinge gleichzeitig zu tun, …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h26" value="a"> a &nbsp; ändert nichts am Ergebnis.</label>
+      <label class="opt-mc"><input type="radio" name="h26" value="b"> b &nbsp; verbessert das Ergebnis.</label>
+      <label class="opt-mc"><input type="radio" name="h26" value="c"> c &nbsp; verschlechtert das Ergebnis.</label>
+    </div>
+  </div>
+  <!-- Q27 -->
+  <div class="qb" id="qblock-h27">
+    <p class="qnum">Aufgabe 27</p>
+    <p class="qtext">Ein externes Gedächtnis wird geschaffen, indem man …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h27" value="a"> a &nbsp; Dinge aufschreibt.</label>
+      <label class="opt-mc"><input type="radio" name="h27" value="b"> b &nbsp; sich auf andere Dinge konzentriert.</label>
+      <label class="opt-mc"><input type="radio" name="h27" value="c"> c &nbsp; den Kopf frei macht.</label>
+    </div>
+  </div>
+  <!-- Q28 -->
+  <div class="qb" id="qblock-h28">
+    <p class="qnum">Aufgabe 28</p>
+    <p class="qtext">Laut Herrn Kinigard sind gesetzliche Ruhepausen …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h28" value="a"> a &nbsp; unnötig.</label>
+      <label class="opt-mc"><input type="radio" name="h28" value="b"> b &nbsp; wichtig.</label>
+      <label class="opt-mc"><input type="radio" name="h28" value="c"> c &nbsp; zu stark reguliert.</label>
+    </div>
+  </div>
+  <!-- Q29 -->
+  <div class="qb" id="qblock-h29">
+    <p class="qnum">Aufgabe 29</p>
+    <p class="qtext">Wozu kann Zeitdruck führen? Zu …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h29" value="a"> a &nbsp; hervorragenden Ergebnissen.</label>
+      <label class="opt-mc"><input type="radio" name="h29" value="b"> b &nbsp; langen Blockaden.</label>
+      <label class="opt-mc"><input type="radio" name="h29" value="c"> c &nbsp; negativem Stress.</label>
+    </div>
+  </div>
+  <!-- Q30 -->
+  <div class="qb" id="qblock-h30">
+    <p class="qnum">Aufgabe 30</p>
+    <p class="qtext">Herr Kinigard rät dazu, …</p>
+    <div class="opts-mc">
+      <label class="opt-mc"><input type="radio" name="h30" value="a"> a &nbsp; Ablenkungen zu vermeiden.</label>
+      <label class="opt-mc"><input type="radio" name="h30" value="b"> b &nbsp; auf Einflüsse von außen nicht zu reagieren.</label>
+      <label class="opt-mc"><input type="radio" name="h30" value="c"> c &nbsp; E-Mail-Korrespondenz zu reduzieren.</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- SUBMIT -->
+<div class="submit-area">
+  <button class="btn-sub" id="btn-check" onclick="checkAll()">
+    Testi Bitir &nbsp;/&nbsp; Hören abschließen
+  </button>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="res-header">
+    <h2>Ergebnis · Hören B2</h2>
+    <div class="score-big" id="res-pct">–%</div>
+    <p class="score-lbl" id="res-frac">– / 30 Punkte</p>
+  </div>
+  <div class="score-grid">
+    <div class="sc-card"><p class="scc-lbl">Teil 1</p><p class="scc-val" id="sc-t1">–</p><p class="scc-max">/ 10 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 2</p><p class="scc-val" id="sc-t2">–</p><p class="scc-max">/ 6 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 3</p><p class="scc-val" id="sc-t3">–</p><p class="scc-max">/ 6 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 4</p><p class="scc-val" id="sc-t4">–</p><p class="scc-max">/ 8 Punkte</p></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ══════════════════════════
+// CEVAP ANAHTARI
+// ══════════════════════════
+const KEY = {
+  // Teil 1 – R/F and MC (1–10)
+  h1:'R', h2:'a', h3:'F', h4:'c', h5:'F', h6:'b', h7:'R', h8:'a', h9:'F', h10:'a',
+  // Teil 2 – MC (11–16)
+  h11:'a', h12:'c', h13:'b', h14:'b', h15:'a', h16:'a',
+  // Teil 3 – Person (17–22)
+  h17:'b', h18:'b', h19:'b', h20:'a', h21:'c', h22:'b',
+  // Teil 4 – MC (23–30)
+  h23:'a', h24:'b', h25:'c', h26:'c', h27:'a', h28:'b', h29:'a', h30:'a'
+};
+
+const GROUPS = {
+  t1: ['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10'],
+  t2: ['h11','h12','h13','h14','h15','h16'],
+  t3: ['h17','h18','h19','h20','h21','h22'],
+  t4: ['h23','h24','h25','h26','h27','h28','h29','h30']
+};
+
+// R/F questions use .opt-rf, others use .opt-mc or .opt-person
+const RF_QS = new Set(['h1','h3','h5','h7','h9']);
+const PERSON_QS = new Set(['h17','h18','h19','h20','h21','h22']);
+
+function checkAll() {
+  let total = 0;
+  const gs = {t1:0,t2:0,t3:0,t4:0};
+
+  for (const [key, correct] of Object.entries(KEY)) {
+    const el = document.querySelector(`input[name="${key}"]:checked`);
+    const user = el ? el.value : '';
+    const ok = user === correct;
+    if (ok) total++;
+
+    for (const [grp, keys] of Object.entries(GROUPS)) {
+      if (keys.includes(key)) { if (ok) gs[grp]++; break; }
+    }
+
+    const block = document.getElementById('qblock-' + key);
+    if (!block) continue;
+
+    // pick correct CSS class for option labels
+    let cls;
+    if (RF_QS.has(key)) cls = 'opt-rf';
+    else if (PERSON_QS.has(key)) cls = 'opt-person';
+    else cls = 'opt-mc';
+
+    block.querySelectorAll('.' + cls).forEach(lbl => {
+      const r = lbl.querySelector('input[type=radio]');
+      if (!r) return;
+      lbl.classList.remove('ok-ans','err-ans');
+      if (r.value === correct) lbl.classList.add('ok-ans');
+      else if (r.checked) lbl.classList.add('err-ans');
+    });
+
+    const old = block.querySelector('.q-badge');
+    if (old) old.remove();
+    const badge = document.createElement('span');
+    badge.className = 'q-badge ' + (ok ? 'ok' : 'err');
+    badge.textContent = ok ? '✓ Richtig' : '✗ Falsch';
+    block.appendChild(badge);
+  }
+
+  const max = Object.keys(KEY).length; // 30
+  const pct = Math.round(total / max * 100);
+
+  const res = document.getElementById('results');
+  res.classList.add('visible');
+  document.getElementById('res-pct').textContent = pct + '%';
+  document.getElementById('res-frac').textContent = total + ' / ' + max + ' Punkte';
+  document.getElementById('sc-t1').textContent = gs.t1;
+  document.getElementById('sc-t2').textContent = gs.t2;
+  document.getElementById('sc-t3').textContent = gs.t3;
+  document.getElementById('sc-t4').textContent = gs.t4;
+
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('input[type=radio]').forEach(el => el.disabled = true);
+  const btn = document.getElementById('btn-check');
+  btn.disabled = true;
+  btn.textContent = '✓ Hören abgeschlossen';
+}
+</script>
+</body>
+</html>

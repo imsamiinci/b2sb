@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 Deutsch – Schreiben</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #eee9e0;
+    --paper:   #faf8f4;
+    --white:   #ffffff;
+    --ink:     #18140e;
+    --mid:     #5c5040;
+    --rule:    #cdc0a8;
+    --accent:  #2c4a2e;
+    --accent2: #7a3010;
+    --gold:    #a07808;
+    --shadow:  rgba(24,20,14,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.75}
+
+  /* TOP NAV */
+  .top-nav{background:var(--ink);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .top-nav-inner{max-width:920px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;gap:8px}
+  .nav-brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+  .nav-btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+  .nav-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+
+  /* HEADER */
+  header{background:var(--accent2);color:#fff;text-align:center;padding:54px 24px 42px;position:relative;overflow:hidden}
+  header::before{content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(135deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px)}
+  header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),#e8c06a,var(--gold))}
+  .hdr-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  header h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;line-height:1.05}
+  header h1 em{font-style:italic;color:#f0d080}
+  .hdr-rule{width:48px;height:2px;background:var(--gold);margin:18px auto}
+  .hdr-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+  /* TIMER BANNER */
+  .timer-banner{background:#2e1a08;color:#f0d080;text-align:center;padding:10px 20px;font-size:13px;letter-spacing:1px}
+  .timer-banner strong{font-size:15px}
+
+  /* OVERVIEW TABS */
+  .overview{max-width:920px;margin:28px auto 0;padding:0 20px;display:flex;gap:10px}
+  .tab-btn{flex:1;padding:14px;background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--rule);
+    font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+    color:var(--mid);transition:all .2s;text-align:center}
+  .tab-btn:hover{border-top-color:var(--accent2);color:var(--ink)}
+  .tab-btn.active{border-top-color:var(--accent2);color:var(--accent2);background:var(--white);font-weight:600}
+
+  /* WRAP */
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+
+  /* PANEL */
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* SECTION */
+  .sec{background:var(--white);border:1px solid var(--rule);border-left:5px solid var(--accent2);
+    margin-bottom:36px;padding:36px 42px;box-shadow:0 3px 20px var(--shadow)}
+  @media(max-width:620px){.sec{padding:22px 16px}}
+
+  .sec-kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;font-weight:600}
+  .sec-title{font-family:'Libre Baskerville',serif;font-size:1.65rem;font-weight:700;
+    border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:8px}
+  .sec-time{font-size:12px;color:var(--mid);margin-bottom:20px;font-style:italic}
+
+  /* INSTR */
+  .instr{background:#fdf0e8;border-left:3px solid var(--accent2);
+    padding:13px 18px;font-size:13.5px;color:#4a1e08;margin-bottom:24px;line-height:1.65}
+  .instr p+p{margin-top:5px}
+
+  /* TASK BOX */
+  .task-box{background:var(--paper);border:1px solid var(--rule);padding:20px 24px;margin-bottom:22px;font-size:14.5px;line-height:1.85}
+  .task-box .ttag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);font-weight:600;display:block;margin-bottom:10px}
+  .task-box ul{margin:12px 0 0 20px}
+  .task-box li{margin-bottom:5px;position:relative}
+  .task-box li::marker{color:var(--accent2)}
+
+  /* CRITERIA BOX */
+  .criteria{background:#eef3ec;border:1px solid #b8d0bc;padding:14px 18px;margin-bottom:22px;font-size:13px;color:#1e3620;line-height:1.7}
+  .criteria strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+
+  /* WORD COUNT */
+  .wc-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .wc-label{font-size:12px;color:var(--mid)}
+  .wc-count{font-size:13px;font-weight:600;color:var(--ink)}
+  .wc-count.ok{color:#1e6b3a}
+  .wc-count.warn{color:#a07808}
+  .wc-count.low{color:#7a3010}
+
+  /* TEXTAREA */
+  .write-area{position:relative}
+  textarea{width:100%;min-height:220px;border:1px solid var(--rule);background:var(--paper);
+    padding:16px 18px;font-family:'DM Sans',sans-serif;font-size:15px;
+    color:var(--ink);resize:vertical;outline:none;line-height:1.9;
+    transition:border-color .2s}
+  textarea:focus{border-color:var(--accent2)}
+
+  .line-paper{background-image:repeating-linear-gradient(transparent,transparent 36px,#e0d8cc 36px,#e0d8cc 37px);background-attachment:local}
+
+  /* SAVE BTN */
+  .save-note{font-size:12px;color:var(--mid);margin-top:8px;font-style:italic}
+
+  /* MANUAL BADGE */
+  .manual-badge{display:inline-flex;align-items:center;gap:6px;background:#fff8e1;
+    border:1px solid #ffd54f;padding:6px 14px;font-size:12.5px;color:#5d4037;margin-top:8px}
+
+  /* SUBMIT */
+  .submit-area{text-align:center;margin:40px 0 10px}
+  .btn-print{background:var(--ink);color:#fff;border:none;padding:16px 44px;
+    font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;letter-spacing:1px;
+    cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 4px 18px rgba(24,20,14,.25)}
+  .btn-print:hover{background:var(--accent2);transform:translateY(-2px)}
+
+  /* CHECKLIST */
+  .checklist{margin-top:18px}
+  .check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #ebe3d4;font-size:14px}
+  .check-item:last-child{border-bottom:none}
+  .check-item input[type=checkbox]{accent-color:var(--accent2);width:16px;height:16px;margin-top:3px;flex-shrink:0;cursor:pointer}
+  .check-item label{cursor:pointer;line-height:1.6}
+
+  @media print{
+    .top-nav,.timer-banner,.overview,.submit-area,.wc-bar{display:none}
+    .sec{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+    textarea{border:none;background:white;min-height:280px}
+    body{background:white}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <span class="nav-brand">B2 Deutsch · Einstufungstest</span>
+    <div class="nav-links">
+      <a class="nav-btn" href="index.html">📖 Lesen</a>
+      <a class="nav-btn active" href="schreiben.html">✍️ Schreiben</a>
+      <a class="nav-btn" href="grammatik.html">🔤 Grammatik</a>
+      <a class="nav-btn" href="wortschatz.html">📚 Wortschatz</a>
+      <a class="nav-btn" href="horen.html">🎧 Hören</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <p class="hdr-kicker">Einstufungstest · Seviye Belirleme · Schreiben</p>
+  <h1>Deutsch <em>B2</em></h1>
+  <div class="hdr-rule"></div>
+  <p class="hdr-sub">Schriftlicher Ausdruck · Yazılı Anlatım</p>
+</header>
+
+<div class="timer-banner">
+  ⏱ &nbsp; <strong>Prüfungszeit: 75 Minuten</strong> &nbsp;·&nbsp; Wörterbücher oder Mobiltelefone sind nicht erlaubt.
+</div>
+
+<!-- OVERVIEW TABS -->
+<div class="overview">
+  <button class="tab-btn active" onclick="showPanel('t1',this)">✍️ &nbsp;Teil 1 – Forumsbeitrag</button>
+  <button class="tab-btn" onclick="showPanel('t2',this)">📧 &nbsp;Teil 2 – E-Mail / Nachricht</button>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════════
+     TEIL 1 – Forumsbeitrag
+══════════════════════════════════════════════════ -->
+<div id="panel-t1" class="panel active">
+  <div class="sec">
+    <p class="sec-kicker">Schreiben · Teil 1</p>
+    <h2 class="sec-title">Forumsbeitrag: Plastikverpackungen</h2>
+    <p class="sec-time">Sie können mit jeder Aufgabe beginnen.</p>
+
+    <div class="instr">
+      <p>Sie schreiben einen Forumsbeitrag für junge Leute zur <strong>Verschmutzung der Umwelt</strong>.</p>
+    </div>
+
+    <div class="task-box">
+      <span class="ttag">Aufgabe – Bearbeiten Sie alle vier Punkte:</span>
+      <ul>
+        <li>Äußern Sie Ihre Meinung zu <strong>Plastikverpackungen</strong> im Alltag.</li>
+        <li>Nennen Sie <strong>Gründe</strong>, warum Plastikverpackungen so verbreitet sind.</li>
+        <li>Nennen Sie andere Möglichkeiten, Dinge im Alltag zu <strong>verpacken</strong>.</li>
+        <li>Nennen Sie <strong>Vorteile</strong> der anderen Verpackungen.</li>
+      </ul>
+    </div>
+
+    <div class="criteria">
+      <strong>Bewertungskriterien</strong>
+      Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind.
+      Denken Sie an eine <strong>Einleitung</strong> und einen <strong>Schluss</strong>. Schreiben Sie <strong>mindestens 150 Wörter</strong>.
+    </div>
+
+    <!-- Checkliste -->
+    <div class="checklist">
+      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Checkliste vor dem Abgeben:</p>
+      <div class="check-item"><input type="checkbox" id="c1-1"><label for="c1-1">Einleitung vorhanden</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-2"><label for="c1-2">Meinung zu Plastikverpackungen geäußert</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-3"><label for="c1-3">Gründe für Verbreitung genannt</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-4"><label for="c1-4">Alternative Verpackungsmöglichkeiten genannt</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-5"><label for="c1-5">Vorteile der Alternativen genannt</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-6"><label for="c1-6">Schluss vorhanden</label></div>
+      <div class="check-item"><input type="checkbox" id="c1-7"><label for="c1-7">Mindestens 150 Wörter geschrieben</label></div>
+    </div>
+
+    <div style="margin-top:22px">
+      <div class="wc-bar">
+        <span class="wc-label">Ihr Text (Forumsbeitrag):</span>
+        <span class="wc-count low" id="wc1">0 Wörter &nbsp;|&nbsp; Minimum: 150</span>
+      </div>
+      <div class="write-area">
+        <textarea id="ta1" class="line-paper" placeholder="Beginnen Sie hier mit Ihrem Forumsbeitrag …&#10;&#10;Einleitung: Worum geht es? Was ist das Thema?&#10;&#10;Hauptteil: Bearbeiten Sie alle vier Punkte.&#10;&#10;Schluss: Fazit oder Aufruf an die Leser." oninput="countWords('ta1','wc1',150)"></textarea>
+      </div>
+      <p class="save-note">⚠️ Diese Aufgabe wird manuell durch die Lehrkraft bewertet.</p>
+      <span class="manual-badge">📋 Manuelle Bewertung · Öğretmen Değerlendirmesi</span>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-print" onclick="showPanel('t2', document.querySelectorAll('.tab-btn')[1])">
+      Weiter zu Teil 2 &nbsp;→
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     TEIL 2 – E-Mail / Nachricht
+══════════════════════════════════════════════════ -->
+<div id="panel-t2" class="panel">
+  <div class="sec">
+    <p class="sec-kicker">Schreiben · Teil 2</p>
+    <h2 class="sec-title">E-Mail an den Vorgesetzten</h2>
+    <p class="sec-time">Sie können mit jeder Aufgabe beginnen.</p>
+
+    <div class="instr">
+      <p>Sie machen gerade ein <strong>Praktikum bei einer deutschen Firma</strong>. Sie haben derzeit so viel zu tun, dass Sie Ihre Arbeit nicht mehr schaffen.</p>
+      <p>Schreiben Sie eine Nachricht an Ihren Vorgesetzten, <strong>Herrn Ebert</strong>.</p>
+    </div>
+
+    <div class="task-box">
+      <span class="ttag">Aufgabe – Bearbeiten Sie alle vier Punkte:</span>
+      <ul>
+        <li>Bitten Sie um <strong>Verständnis</strong> für Ihre Situation.</li>
+        <li>Beschreiben Sie, <strong>womit Sie beschäftigt</strong> sind.</li>
+        <li>Machen Sie einen <strong>Vorschlag</strong> für die kommenden Tage.</li>
+        <li>Zeigen Sie <strong>Verständnis</strong> für die Arbeitssituation in der Firma.</li>
+      </ul>
+    </div>
+
+    <div class="criteria">
+      <strong>Bewertungskriterien</strong>
+      Überlegen Sie sich eine passende Reihenfolge für die Inhaltspunkte. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind.
+      Schreiben Sie <strong>mindestens 100 Wörter</strong>.
+    </div>
+
+    <!-- E-Mail Vorlage / Hilfe -->
+    <div style="background:var(--paper);border:1px dashed var(--rule);padding:14px 18px;margin-bottom:18px;font-size:13px;color:var(--mid)">
+      <strong style="display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Struktur-Hilfe (E-Mail)</strong>
+      <p>An: Herr Ebert &nbsp;|&nbsp; Betreff: [passenden Betreff wählen]</p>
+      <p style="margin-top:4px">Anrede · Inhaltspunkte 1–4 in sinnvoller Reihenfolge · Abschlussformel</p>
+    </div>
+
+    <!-- Checkliste -->
+    <div class="checklist">
+      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Checkliste vor dem Abgeben:</p>
+      <div class="check-item"><input type="checkbox" id="c2-1"><label for="c2-1">Anrede (Sehr geehrter Herr Ebert, …)</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-2"><label for="c2-2">Um Verständnis gebeten</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-3"><label for="c2-3">Aktuelle Tätigkeiten / Arbeitsbelastung beschrieben</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-4"><label for="c2-4">Vorschlag für die nächsten Tage gemacht</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-5"><label for="c2-5">Verständnis für die Firmensituation gezeigt</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-6"><label for="c2-6">Abschlussformel (Mit freundlichen Grüßen …)</label></div>
+      <div class="check-item"><input type="checkbox" id="c2-7"><label for="c2-7">Mindestens 100 Wörter geschrieben</label></div>
+    </div>
+
+    <div style="margin-top:22px">
+      <div class="wc-bar">
+        <span class="wc-label">Ihre Nachricht an Herrn Ebert:</span>
+        <span class="wc-count low" id="wc2">0 Wörter &nbsp;|&nbsp; Minimum: 100</span>
+      </div>
+      <div class="write-area">
+        <textarea id="ta2" class="line-paper" placeholder="Sehr geehrter Herr Ebert,&#10;&#10;ich wende mich an Sie, weil …&#10;&#10;Derzeit bin ich damit beschäftigt, …&#10;&#10;Ich möchte vorschlagen, dass …&#10;&#10;Ich verstehe natürlich, dass die Situation in der Firma …&#10;&#10;Mit freundlichen Grüßen&#10;[Ihr Name]" oninput="countWords('ta2','wc2',100)"></textarea>
+      </div>
+      <p class="save-note">⚠️ Diese Aufgabe wird manuell durch die Lehrkraft bewertet.</p>
+      <span class="manual-badge">📋 Manuelle Bewertung · Öğretmen Değerlendirmesi</span>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-print" onclick="window.print()">
+      🖨️ &nbsp;Antworten drucken / Yazdır
+    </button>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function countWords(taId, wcId, min) {
+  const text = document.getElementById(taId).value.trim();
+  const words = text === '' ? 0 : text.split(/\s+/).length;
+  const el = document.getElementById(wcId);
+  el.textContent = words + ' Wörter  |  Minimum: ' + min;
+  el.className = 'wc-count ' + (words >= min ? 'ok' : words >= min * 0.7 ? 'warn' : 'low');
+}
+</script>
+</body>
+</html>

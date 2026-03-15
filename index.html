@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 Deutsch – Lesen</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #eee9e0;
+    --paper:   #faf8f4;
+    --white:   #ffffff;
+    --ink:     #18140e;
+    --mid:     #5c5040;
+    --rule:    #cdc0a8;
+    --accent:  #2c4a2e;
+    --accent2: #7a3010;
+    --gold:    #a07808;
+    --shadow:  rgba(24,20,14,.10);
+    --ok-bg:   #d6edd8;
+    --ok-brd:  #5aaa60;
+    --ok-txt:  #154a1a;
+    --err-bg:  #f7d8d4;
+    --err-brd: #d06050;
+    --err-txt: #6e1a10;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.75}
+
+  /* TOP NAV */
+  .top-nav{background:var(--ink);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .top-nav-inner{max-width:920px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;gap:8px}
+  .nav-brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+  .nav-btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+  .nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* HEADER */
+  header{background:var(--accent);color:#fff;text-align:center;padding:54px 24px 42px;position:relative;overflow:hidden}
+  header::before{content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(135deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px)}
+  header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--accent2),var(--gold))}
+  .hdr-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  header h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;line-height:1.05}
+  header h1 em{font-style:italic;color:#e8c06a}
+  .hdr-rule{width:48px;height:2px;background:var(--gold);margin:18px auto}
+  .hdr-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+  /* WRAPPER */
+  .wrap{max-width:920px;margin:0 auto;padding:44px 20px 80px}
+
+  /* SECTION */
+  .sec{background:var(--white);border:1px solid var(--rule);border-left:5px solid var(--accent);
+    margin-bottom:44px;padding:36px 42px;box-shadow:0 3px 20px var(--shadow)}
+  @media(max-width:620px){.sec{padding:22px 16px}}
+
+  .sec-kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;font-weight:600}
+  .sec-title{font-family:'Libre Baskerville',serif;font-size:1.65rem;font-weight:700;
+    border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:8px}
+  .sec-time{font-size:12px;color:var(--mid);margin-bottom:20px;font-style:italic}
+
+  /* INSTR */
+  .instr{background:#eef3ec;border-left:3px solid var(--accent);
+    padding:13px 18px;font-size:13.5px;color:#1e3620;margin-bottom:24px;line-height:1.65}
+  .instr p+p{margin-top:5px}
+
+  /* PASSAGE */
+  .passage{background:var(--paper);border:1px solid var(--rule);padding:20px 26px;
+    margin-bottom:26px;font-size:14.5px;line-height:1.9}
+  .passage .ptag{font-size:10px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);font-weight:600;display:block;margin-bottom:10px}
+  .passage h3{font-family:'Libre Baskerville',serif;font-size:1.05rem;margin:14px 0 6px;color:var(--accent2)}
+  .passage .person{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--rule)}
+  .passage .person:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .passage .person-name{font-family:'Libre Baskerville',serif;font-weight:700;font-size:1rem;
+    color:var(--accent);margin-bottom:4px}
+
+  /* QUESTION BLOCK */
+  .qb{border-bottom:1px solid #ebe3d4;padding:16px 0}
+  .qb:last-child{border-bottom:none}
+  .qnum{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:5px}
+  .qtext{font-weight:500;margin-bottom:11px;font-size:15px}
+
+  /* RADIO OPTIONS – person matching (a b c d) */
+  .opts-persons{display:flex;flex-wrap:wrap;gap:8px}
+  .opt-p{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--rule);
+    padding:7px 18px;cursor:pointer;font-size:14px;font-weight:500;
+    transition:background .15s,border-color .15s;border-radius:2px;user-select:none}
+  .opt-p:hover{background:#e0dbd0;border-color:#a09080}
+  .opt-p input{accent-color:var(--accent)}
+
+  /* SELECT DROPDOWN */
+  .sel-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sel-wrap select{border:1px solid var(--rule);background:var(--paper);
+    padding:7px 14px;font-family:inherit;font-size:14px;color:var(--ink);
+    cursor:pointer;border-radius:2px;min-width:240px}
+
+  /* SENTENCE MATCHING (Teil 2) */
+  .sent-box{background:var(--paper);border:1px solid var(--rule);padding:18px 22px;margin-bottom:24px}
+  .sent-box .stag{font-size:10px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);font-weight:600;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px}
+  .sent-item{padding:5px 0;font-size:14px;border-bottom:1px dashed #ddd5c0}
+  .sent-item:last-child{border-bottom:none}
+  .sent-item b{color:var(--accent2);min-width:24px;display:inline-block}
+
+  /* HEADING MATCH (Teil 4 & 5) */
+  .opinion-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+  @media(max-width:640px){.opinion-grid{grid-template-columns:1fr}}
+  .opinion-card{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;font-size:13.5px;line-height:1.7}
+  .opinion-card .oc-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:5px}
+  .opinion-card .oc-author{font-style:italic;color:var(--mid);font-size:12.5px;margin-top:8px}
+
+  .head-list{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:22px}
+  .head-list .hl-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);font-weight:600;border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:10px}
+  .head-list ul{list-style:none}
+  .head-list li{padding:4px 0;font-size:14px;border-bottom:1px dashed #ddd5c0}
+  .head-list li:last-child{border-bottom:none}
+  .head-list li b{color:var(--accent2);margin-right:6px}
+
+  /* EXAMPLE BADGE */
+  .example-row{background:#eef3ec;border:1px dashed var(--rule);padding:9px 16px;
+    font-size:13.5px;color:#1e3620;margin-bottom:16px}
+  .example-row strong{color:var(--accent2)}
+
+  /* RESULT BADGE */
+  .q-badge{font-size:12px;font-weight:600;margin-top:9px;padding:4px 11px;display:inline-block}
+  .q-badge.ok {background:var(--ok-bg);color:var(--ok-txt);border:1px solid var(--ok-brd)}
+  .q-badge.err{background:var(--err-bg);color:var(--err-txt);border:1px solid var(--err-brd)}
+
+  .opt-p.ok-ans {background:var(--ok-bg)!important;border-color:var(--ok-brd)!important;color:var(--ok-txt)!important}
+  .opt-p.err-ans{background:var(--err-bg)!important;border-color:var(--err-brd)!important;color:var(--err-txt)!important}
+  select.ok-ans {background:var(--ok-bg)!important;border-color:var(--ok-brd)!important;color:var(--ok-txt)!important}
+  select.err-ans{background:var(--err-bg)!important;border-color:var(--err-brd)!important;color:var(--err-txt)!important}
+
+  /* SUBMIT */
+  .submit-area{text-align:center;margin:52px 0 16px}
+  .btn-sub{background:var(--accent);color:#fff;border:none;padding:18px 58px;
+    font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;letter-spacing:1px;
+    cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 4px 20px rgba(44,74,46,.3)}
+  .btn-sub:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-sub:disabled{background:#555;cursor:default;transform:none}
+
+  /* RESULTS */
+  #results{display:none}
+  #results.visible{display:block}
+  .res-header{background:var(--accent);color:#fff;text-align:center;padding:44px 24px 36px;margin-bottom:28px}
+  .res-header h2{font-family:'Libre Baskerville',serif;font-size:1.9rem;margin-bottom:10px}
+  .score-big{font-family:'Libre Baskerville',serif;font-size:4rem;font-weight:700;color:#e8c06a;line-height:1}
+  .score-lbl{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px;max-width:920px;margin:0 auto 36px;padding:0 20px}
+  .sc-card{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--gold);
+    padding:16px;text-align:center;box-shadow:0 2px 8px var(--shadow)}
+  .sc-card .scc-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:5px}
+  .sc-card .scc-val{font-family:'Libre Baskerville',serif;font-size:1.7rem;font-weight:700}
+  .sc-card .scc-max{font-size:12px;color:#a09080}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <span class="nav-brand">B2 Deutsch · Einstufungstest</span>
+    <div class="nav-links">
+      <a class="nav-btn active" href="index.html">📖 Lesen</a>
+      <a class="nav-btn" href="schreiben.html">✍️ Schreiben</a>
+      <a class="nav-btn" href="grammatik.html">🔤 Grammatik</a>
+      <a class="nav-btn" href="wortschatz.html">📚 Wortschatz</a>
+      <a class="nav-btn" href="horen.html">🎧 Hören</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <p class="hdr-kicker">Einstufungstest · Seviye Belirleme · Lesen</p>
+  <h1>Deutsch <em>B2</em></h1>
+  <div class="hdr-rule"></div>
+  <p class="hdr-sub">Leseverstehen · Okuma Anlama</p>
+</header>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════════════
+     TEIL 1 – Personen zuordnen (Aufgaben 1–9)
+     Minimalismus im täglichen Leben
+════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-t1">
+  <p class="sec-kicker">Lesen · Teil 1</p>
+  <h2 class="sec-title">Moderne Lebensformen</h2>
+  <p class="sec-time">⏱ Vorgeschlagene Arbeitszeit: 18 Minuten</p>
+
+  <div class="instr">
+    <p>Sie lesen in einem Forum, wie Menschen über Minimalismus im täglichen Leben denken.</p>
+    <p>Auf welche der vier Personen treffen die einzelnen Aussagen zu? Die Personen können <strong>mehrmals</strong> gewählt werden.</p>
+  </div>
+
+  <!-- Texte der vier Personen -->
+  <div class="passage">
+    <span class="ptag">Forumsbeiträge</span>
+
+    <div class="person">
+      <p class="person-name">a &nbsp; Erik</p>
+      <p>In der heutigen Gesellschaft wird leider nur noch konsumiert. Es zählen Besitz und Leistung und das im Überfluss; das ist den Menschen wichtig. Ich sehe das anders, denn ich habe nur Sachen, die ich wirklich brauche. Ein Autokauf käme mir zum Beispiel nicht in den Sinn, ich bevorzuge das Rad oder gehe zu Fuß. Dabei geht es mir um meine Gesundheit und natürlich um die Umwelt. Eine größere Wohnung? Warum? – Meine Einzimmerwohnung ist fast leer: Bett, Tisch, zwei Stühle, Garderobe. Einen Kühlschrank brauche ich nicht. Auch als Veganer kann man genussvoll essen. Erdbeeren und Salat pflanze ich auf dem Balkon an. Wenn ich reise, dann mit Rucksack und Zelt, ohne Kamera und Schnickschnack. Bei Freunden daheim mit tollen Fotos angeben gibt mir nichts. Das hat nichts mit Geiz zu tun – das einfache Leben ist, was ich will.</p>
+    </div>
+
+    <div class="person">
+      <p class="person-name">b &nbsp; Katharina</p>
+      <p>Die gesamte Debatte über die richtige Lebensweise nervt mich: Warum auf etwas verzichten? Dinge können die schönste Nebensache der Welt sein! Am Abend kehre ich gern in meine Wohnung heim und am Wochenende lade ich lieber Freunde ein, um ihnen Bilder von meinem letzten Urlaub zu zeigen, als mich beim Sport abzumühen. Viel brauche ich nicht, um mich in den Großstädten der Welt wohl zu fühlen: ein bisschen Luxus im Hotel, interessante Ausstellungen und schick essen gehen. Viel nehme ich schon deswegen nicht mit, damit im Koffer genug Platz für die Einkäufe ist. Zu einem guten Steak sage ich nie nein. Gesund kann, muss Essen aber nicht sein – man lebt schließlich nur einmal. Mein Auto, ein Cabriolet, nutze ich jeden Tag beruflich, im Sommer am liebsten mit dem Dach offen. Bescheidenheit ist doch nur etwas für die Leute, die sich nichts leisten können.</p>
+    </div>
+
+    <div class="person">
+      <p class="person-name">c &nbsp; Franzi</p>
+      <p>Für mich ist es wichtig, sowohl gut zu mir als auch zu meiner Umwelt zu sein. Im Alltag versuche ich auf Fleisch zu verzichten und baue Kräuter am Fenster meines kleinen, aber feinen Appartements an. Ich genieße es, am Wochenende mit Freunden essen zu gehen, und wenn es mal nichts Vegetarisches gibt, esse ich ab und zu auch Fleisch. Zur Arbeit nehme ich am liebsten das Rad – das hält mich fit und ist nebenbei auch noch umweltfreundlich; bei Schnee und Regen sind dann aber doch die Öffentlichen angenehmer. Vielleicht mache ich irgendwann mal Carsharing, also Autos am Straßenrand mieten. Mit Geld hat das alles aber nichts zu tun. Es besteht für mich ein großer Unterschied zwischen Urlaub und Reisen: Im Urlaub gönne ich mir gerne etwas: Ein Sternehotel oder einen Einkaufstrip. Auf Reisen jedoch will ich Neues entdecken. Da erkunde ich Länder am liebsten mit Wanderungen.</p>
+    </div>
+
+    <div class="person">
+      <p class="person-name">d &nbsp; Nils</p>
+      <p>Ich halte das für eine ziemlich deutsche Debatte! In keinem anderen Land wird so viel über das Thema „Richtig leben" diskutiert. Geld ist nicht alles, aber kann nicht schaden; z.B. für Bio-Produkte: Ich selbst kaufe Fleisch und Wurst auf dem Bauernhof ein, nicht nur der Natur und der Gesundheit zuliebe, es schmeckt einfach besser, und viel Fleisch esse ich sowieso nicht. Der Versuch, einfach und natürlich zu leben, ist bei der Ernährung leider nicht immer kostengünstig. Das Thema ‚Auto' sehe ich eher nicht ideologisch: Für mich ist es in erster Linie ein Fortbewegungsmittel, das manchmal notwendig ist, manchmal auch einfach nur bequem. Wegen des Verkehrs benutze ich oft die Öffentlichen oder das Rad. Wohnungen habe ich zwei: eine Zwei-Zimmer-Wohnung in der Innenstadt und zwar in Flussnähe, der Blick aufs Wasser ist mir wichtig. Für meine Reisen habe ich ein Wohnmobil mit allem Luxus. Da ist man völlig frei und hat doch immer alles Nötige dabei!</p>
+    </div>
+  </div>
+
+  <!-- Beispiel -->
+  <div class="example-row">
+    <strong>Beispiel 0:</strong> Wer will nur die wirklich notwendigen Dinge haben? → <strong>a (Erik)</strong>
+  </div>
+
+  <!-- Aufgabe 1 -->
+  <div class="qb" id="qblock-t1-1">
+    <p class="qnum">Aufgabe 1</p>
+    <p class="qtext">Wer sieht im Auto einen Gebrauchsgegenstand?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q1" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q1" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q1" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q1" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 2 -->
+  <div class="qb" id="qblock-t1-2">
+    <p class="qnum">Aufgabe 2</p>
+    <p class="qtext">Wer empfindet Besitz als unwichtig?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q2" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q2" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q2" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q2" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 3 -->
+  <div class="qb" id="qblock-t1-3">
+    <p class="qnum">Aufgabe 3</p>
+    <p class="qtext">Wer verzichtet auf Fleisch?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q3" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q3" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q3" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q3" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 4 -->
+  <div class="qb" id="qblock-t1-4">
+    <p class="qnum">Aufgabe 4</p>
+    <p class="qtext">Für wen spielt die Lage der Wohnung eine große Rolle?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q4" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q4" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q4" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q4" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 5 -->
+  <div class="qb" id="qblock-t1-5">
+    <p class="qnum">Aufgabe 5</p>
+    <p class="qtext">Für wen ist der Naturschutz bei Entscheidungen wichtig?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q5" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q5" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q5" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q5" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 6 -->
+  <div class="qb" id="qblock-t1-6">
+    <p class="qnum">Aufgabe 6</p>
+    <p class="qtext">Wer denkt, einfach lebende Personen hätten zu wenig Geld?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q6" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q6" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q6" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q6" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 7 -->
+  <div class="qb" id="qblock-t1-7">
+    <p class="qnum">Aufgabe 7</p>
+    <p class="qtext">Wer nimmt auf Reisen nichts Überflüssiges mit?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q7" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q7" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q7" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q7" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 8 -->
+  <div class="qb" id="qblock-t1-8">
+    <p class="qnum">Aufgabe 8</p>
+    <p class="qtext">Für wen zählt beim Essen allein, etwas zu genießen?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q8" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q8" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q8" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q8" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+  <!-- Aufgabe 9 -->
+  <div class="qb" id="qblock-t1-9">
+    <p class="qnum">Aufgabe 9</p>
+    <p class="qtext">Wer mag sowohl Luxus als auch das einfache Leben?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t1q9" value="a"> a &nbsp; Erik</label>
+      <label class="opt-p"><input type="radio" name="t1q9" value="b"> b &nbsp; Katharina</label>
+      <label class="opt-p"><input type="radio" name="t1q9" value="c"> c &nbsp; Franzi</label>
+      <label class="opt-p"><input type="radio" name="t1q9" value="d"> d &nbsp; Nils</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TEIL 2 – Sätze einsetzen (Aufgaben 10–15)
+     Reisefieber
+════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-t2">
+  <p class="sec-kicker">Lesen · Teil 2</p>
+  <h2 class="sec-title">Reisefieber</h2>
+  <p class="sec-time">⏱ Vorgeschlagene Arbeitszeit: 12 Minuten</p>
+
+  <div class="instr">
+    <p>Sie lesen in einer Zeitschrift einen Artikel über die Geschichte des Reisens.</p>
+    <p>Welche Sätze <strong>a bis h</strong> passen in die Lücken <strong>10 bis 15</strong>? Zwei Sätze passen nicht.</p>
+  </div>
+
+  <!-- Satzkärtchen -->
+  <div class="sent-box">
+    <p class="stag">Sätze a – h (Zwei Sätze passen nicht)</p>
+    <div class="sent-item"><b>Beispiel 0:</b> Denn immer mehr Menschen können es sich leisten zu verreisen.</div>
+    <div class="sent-item"><b>a</b> Dort gibt es neben den vielen Bars und Clubs auch viele gute Kulturangebote.</div>
+    <div class="sent-item"><b>b</b> Dennoch fahren immer mehr Touristen aufs Land.</div>
+    <div class="sent-item"><b>c</b> Noch Ende des 18. Jahrhunderts war man von München nach Frankfurt 74 Stunden unterwegs.</div>
+    <div class="sent-item"><b>d</b> Alle Leistungen gab es zu einem geringen Gesamtpreis.</div>
+    <div class="sent-item"><b>e</b> Hotels und Häuserblocks mit Urlaubswohnungen prägen heute vielerorts das Bild.</div>
+    <div class="sent-item"><b>f</b> Es gab nur drei Tage Urlaub im Jahr.</div>
+    <div class="sent-item"><b>g</b> Diese Veränderungen gefallen natürlich nicht jedem.</div>
+    <div class="sent-item"><b>h</b> Trotzdem hatten die Arbeiter nur wenig Freizeit.</div>
+  </div>
+
+  <!-- Artikel mit Lücken als Select -->
+  <div class="passage">
+    <span class="ptag">Zeitschriftenartikel</span>
+    <p>Über eine Milliarde Menschen reisen jährlich in ein anderes Land. Ob von Deutschland nach Italien, von Kanada nach Mexiko oder von Japan nach Australien. Noch nie waren so viele Touristen unterwegs. Kaum ein Wirtschaftszweig wächst so schnell und kontinuierlich wie der Tourismus. <em>[Beispiel 0: Denn immer mehr Menschen können es sich leisten zu verreisen.]</em></p>
+    <br>
+    <p>Schon in der Antike gingen Menschen an andere Orte. Oft zu Fuß oder mit dem Pferd. Das dauerte jedoch lange und war sehr mühsam. Nur wenige konnten es sich leisten, in einer Kutsche zu reisen. Besonders schnell war die Kutsche allerdings auch nicht.</p>
+  </div>
+
+  <!-- Q10 -->
+  <div class="qb" id="qblock-t2-10">
+    <p class="qnum">Aufgabe 10</p>
+    <p class="qtext"><em>„… Besonders schnell war die Kutsche allerdings auch nicht. [___] Erst als die Eisenbahn und das Dampfschiff erfunden wurden, änderte sich das."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-10">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q11 -->
+  <div class="qb" id="qblock-t2-11">
+    <p class="qnum">Aufgabe 11</p>
+    <p class="qtext"><em>„Er organisierte 1841 eine Zugfahrt mit Blasmusik, Tee und belegten Broten in eine 20 km entfernte Kleinstadt. [___] Damit erfand der Brite die erste Pauschalreise der Welt."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-11">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q12 -->
+  <div class="qb" id="qblock-t2-12">
+    <p class="qnum">Aufgabe 12</p>
+    <p class="qtext"><em>„An sechs Tagen der Woche und zehn Stunden am Tag zu arbeiten, war um 1900 normal. [___] Dies änderte sich im Laufe des 20. Jahrhunderts, als die Arbeiter mehr Freizeit bekamen."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-12">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q13 -->
+  <div class="qb" id="qblock-t2-13">
+    <p class="qnum">Aufgabe 13</p>
+    <p class="qtext"><em>„Insbesondere die 15- bis 24-jährigen Europäer kommen gerne nach Deutschland. Am liebsten fahren sie in die großen Städte wie Berlin oder München. [___] Ein Grund dafür, dass Städtereisen insgesamt immer beliebter werden."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-13">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q14 -->
+  <div class="qb" id="qblock-t2-14">
+    <p class="qnum">Aufgabe 14</p>
+    <p class="qtext"><em>„Die Touristen haben das Aussehen vieler Orte verändert. [___] So entstand das typische Bild, das man heute an vielen Orten sieht, die touristisch geprägt sind: blaues Meer, Sandstrand und Hochhäuser."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-14">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q15 -->
+  <div class="qb" id="qblock-t2-15">
+    <p class="qnum">Aufgabe 15</p>
+    <p class="qtext"><em>„Auch die Städte verändern sich. Cafés und Restaurants werden immer teurer. [___] Vor allem Anwohner ärgern sich darüber."</em></p>
+    <div class="sel-wrap">
+      <select id="sel-t2-15">
+        <option value="">— Satz wählen —</option>
+        <option value="a">a</option><option value="b">b</option><option value="c">c</option>
+        <option value="d">d</option><option value="e">e</option><option value="f">f</option>
+        <option value="g">g</option><option value="h">h</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TEIL 3 – Multiple Choice (Aufgaben 16–21)
+     Doktor Google
+════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-t3">
+  <p class="sec-kicker">Lesen · Teil 3</p>
+  <h2 class="sec-title">Doktor Google</h2>
+  <p class="sec-time">⏱ Vorgeschlagene Arbeitszeit: 12 Minuten</p>
+
+  <div class="instr">
+    <p>Sie lesen einen Zeitungsartikel über das Verhalten von Kranken im Internet.</p>
+    <p>Wählen Sie bei den Aufgaben 16 bis 21 die richtige Lösung <strong>a, b oder c</strong>.</p>
+  </div>
+
+  <div class="passage">
+    <span class="ptag">Zeitungsartikel</span>
+    <p>Das Wartezimmer beim Arzt ist voll mit Menschen, Bakterien und verbrauchter Luft. Bevor sich ein Kranker zusätzliche Viren ins Gesicht husten lässt, bleibt er manchmal lieber zu Hause und sucht Rat beim Doktor im Netz. Der ist zwar meist virtuell, antwortet nur in wenigen Portalen auf konkrete Fragen, und Garantie übernimmt er sowieso keine.</p>
+    <br>
+    <p>Von den Deutschen suchen 38 Prozent bei Gesundheitsfragen Rat im Netz und klicken Gesundheitsportale an, fand man kürzlich heraus. Innerhalb der Europäischen Union war das Interesse nur in Schweden, Norwegen und in Finnland noch größer. Laut einer Studie gehört zu den meistgesuchten Krankheiten Diabetes, woran so viele Europäer leiden. Ebenfalls oft gesucht: Leiden, über die viele nicht gerne sprechen, auch nicht mit dem Arzt.</p>
+    <br>
+    <p>Je mehr das Krankheiten-Googeln zum Volkssport wird, desto stärker stellt sich für Politiker und Mediziner die Frage nach der Qualität des Angebots. Kann sein, dass dort Hilfe wartet. Kann aber auch sein, dass die Beschwerden sich nach der Lektüre schlimmer anfühlen als vorher.</p>
+    <br>
+    <p>Denn die Qualität ist in vielen Fällen richtig schlecht: lückenhafte oder veraltete Informationen und Widersprüche. Manchmal dienen die Texte und Bilder vor allem dazu, für ein Medikament oder eine Heilmethode zu werben. Wer sich stundenlang durch die Ergebnislisten klickt, landet auf Seiten von Krankenkassen, Vereinen, Pharmaunternehmen, Verlagen, Medizinern, Hobbyratgebern.</p>
+    <br>
+    <p>Die organisierte Ärzteschaft ist keineswegs grundsätzlich dagegen, wenn sich Patienten im Netz schlau machen. „Die Frage ist nur, wann sie es tun und wo sie suchen", sagt Claudia Becker vom Institut „Medizinisches Zentrum für therapeutische Qualität". Dort hält man es für falsch, Krankheitssymptome, die man bei sich entdeckt hat, per Suchmaschine selbst zu diagnostizieren. „Wenn Patienten richtige und gute Informationen haben, vereinfacht das vieles." Ziel ist dabei nicht das Verständnis fachlicher Details. „Aber Patienten können Ärzte später informiert fragen – und genau darum geht es."</p>
+    <br>
+    <p>Wer Informationen unkritisch aufnimmt, für den bringt das Netz Gefahren statt Orientierung mit sich: Nicht wenige Versprechen auf Heilung sind Betrug. Auch Internetseiten und -foren, die Patienten über Selbsthilfe informieren, sollten mit Vorsicht gelesen werden. „Es ist natürlich vorteilhaft, wenn Ratsuchende anonym von den Erfahrungen ebenfalls Betroffener profitieren können. Andererseits wissen sie nie, mit wem sie sich da gerade über hochsensible Dinge unterhalten."</p>
+    <br>
+    <p>Eine gewisse Gefahr bestehe vor allem dann, wenn in Foren persönliche Daten wie Mail-Adressen, Telefonnummern oder Krankengeschichten abgefragt würden: „Immer wieder kommt es in Patientenforen vor, dass das Gespräch mit anderen Kranken insgeheim von Dritten benutzt wird: Oft wird man danach pausenlos mit unerwünschter Werbung der Gesundheits-Industrie bombardiert."</p>
+  </div>
+
+  <div class="example-row">
+    <strong>Beispiel 0:</strong> Immer mehr Kranke in Deutschland … → <strong>b (vertrauen auf Hilfe im Internet)</strong>
+  </div>
+
+  <!-- Q16 -->
+  <div class="qb" id="qblock-t3-16">
+    <p class="qnum">Aufgabe 16</p>
+    <p class="qtext">Das Interesse richtet sich auf Krankheiten, …</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q16" value="a"> a &nbsp; die auch Ärzte überfordern.</label>
+      <label class="opt-p"><input type="radio" name="t3q16" value="b"> b &nbsp; die besonders schmerzhaft sind.</label>
+      <label class="opt-p"><input type="radio" name="t3q16" value="c"> c &nbsp; für die sich die Betroffenen schämen.</label>
+    </div>
+  </div>
+  <!-- Q17 -->
+  <div class="qb" id="qblock-t3-17">
+    <p class="qnum">Aufgabe 17</p>
+    <p class="qtext">Viele Mediziner und Politiker zweifeln daran, dass …</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q17" value="a"> a &nbsp; das Internet brauchbare Hilfe liefert.</label>
+      <label class="opt-p"><input type="radio" name="t3q17" value="b"> b &nbsp; die berichteten Beschwerden echt sind.</label>
+      <label class="opt-p"><input type="radio" name="t3q17" value="c"> c &nbsp; sich die Gesundheit der Kranken verbessert.</label>
+    </div>
+  </div>
+  <!-- Q18 -->
+  <div class="qb" id="qblock-t3-18">
+    <p class="qnum">Aufgabe 18</p>
+    <p class="qtext">Was ist am Internet-Angebot oft so schlecht?</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q18" value="a"> a &nbsp; Das Angebot ist zu groß.</label>
+      <label class="opt-p"><input type="radio" name="t3q18" value="b"> b &nbsp; Es gibt falsche Informationen.</label>
+      <label class="opt-p"><input type="radio" name="t3q18" value="c"> c &nbsp; Viele Informationen sind unvollständig.</label>
+    </div>
+  </div>
+  <!-- Q19 -->
+  <div class="qb" id="qblock-t3-19">
+    <p class="qnum">Aufgabe 19</p>
+    <p class="qtext">Claudia Becker findet, Patienten sollten sich im Netz …</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q19" value="a"> a &nbsp; auf das Arztgespräch vorbereiten.</label>
+      <label class="opt-p"><input type="radio" name="t3q19" value="b"> b &nbsp; detailliertes Fachwissen anlesen.</label>
+      <label class="opt-p"><input type="radio" name="t3q19" value="c"> c &nbsp; nach einem Arztgespräch informieren.</label>
+    </div>
+  </div>
+  <!-- Q20 -->
+  <div class="qb" id="qblock-t3-20">
+    <p class="qnum">Aufgabe 20</p>
+    <p class="qtext">Claudia Becker warnt Patienten vor …</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q20" value="a"> a &nbsp; gefährlichen Versprechen im Netz.</label>
+      <label class="opt-p"><input type="radio" name="t3q20" value="b"> b &nbsp; Anleitungen zur Selbsttherapie.</label>
+      <label class="opt-p"><input type="radio" name="t3q20" value="c"> c &nbsp; Kontakt mit anonymen Ratsuchenden.</label>
+    </div>
+  </div>
+  <!-- Q21 -->
+  <div class="qb" id="qblock-t3-21">
+    <p class="qnum">Aufgabe 21</p>
+    <p class="qtext">Ratsuchende sollten vorsichtig sein, in Foren …</p>
+    <div class="opts-persons">
+      <label class="opt-p"><input type="radio" name="t3q21" value="a"> a &nbsp; ihre Krankheit zu beschreiben.</label>
+      <label class="opt-p"><input type="radio" name="t3q21" value="b"> b &nbsp; Informationen über sich weiterzugeben.</label>
+      <label class="opt-p"><input type="radio" name="t3q21" value="c"> c &nbsp; auf Werbung der Gesundheitsindustrie zu reagieren.</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TEIL 4 – Überschriften zuordnen (Aufgaben 22–27)
+     Digitale Nomaden
+════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-t4">
+  <p class="sec-kicker">Lesen · Teil 4</p>
+  <h2 class="sec-title">Digitale Nomaden</h2>
+  <p class="sec-time">⏱ Vorgeschlagene Arbeitszeit: 12 Minuten</p>
+
+  <div class="instr">
+    <p>Sie lesen Meinungsäußerungen zum Lebensmodell „digitale Nomaden".</p>
+    <p>Welche Äußerung <strong>a bis h</strong> passt zu welcher Überschrift <strong>22 bis 27</strong>? Eine Äußerung passt nicht. Äußerung <strong>a</strong> ist das Beispiel.</p>
+  </div>
+
+  <!-- Meinungen -->
+  <div class="opinion-grid">
+    <div class="opinion-card">
+      <p class="oc-label">a &nbsp;(Beispiel)</p>
+      <p>Es hört sich im ersten Moment vielleicht etwas überraschend an – aber gerade für berufstätige Eltern hat das digitale Nomadentum Pluspunkte: Man kann seinen Kindern die Welt zeigen und sich tagsüber die Zeit für sie nehmen, die sie brauchen; gearbeitet wird dann eben nachts.</p>
+      <p class="oc-author">Amelie, Bonn</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">b</p>
+      <p>Die Gefahr, dass die eigene Leistung absinkt, ist einfach zu groß: Jede Arbeit braucht Struktur und das Gespräch mit Experten, um herauszufinden, ob man richtig liegt. Wenn jeder immer nur allein vor sich hin arbeitet, fehlt der Vergleich.</p>
+      <p class="oc-author">Eva, Berlin</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">c</p>
+      <p>Auch wenn es unter den Jüngeren heutzutage Mode ist, sich als digitale Nomaden zu verstehen – wieso möchte keiner mehr fest an einem Ort verankert sein? Woher weiß man denn sonst, wohin man gehört?</p>
+      <p class="oc-author">Inga, Hannover</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">d</p>
+      <p>Kaum jemand kann und will ständig allein am Computer vor sich hinarbeiten. Das Arbeiten in flexiblen Büros wäre eine Möglichkeit, einen ständigen Austausch möglich zu machen, fachlich wie menschlich. Aber man würde dabei hoffentlich nicht die Freiheit verlieren, weiterzuziehen, wenn und wann man will.</p>
+      <p class="oc-author">Steven, Greifswald</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">e</p>
+      <p>Diese Arbeitsform funktioniert nur ohne Familie und Verantwortung. Wer hat schon einen Partner, der ständig umziehen kann und will, weil er selbst digitaler Nomade ist? Und sobald eine gute Schulbildung für den Nachwuchs gesichert werden muss, hat dieses Arbeitsmodell mehr Nachteile als Vorteile.</p>
+      <p class="oc-author">Jan, Chemnitz</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">f</p>
+      <p>Es darf nicht vergessen werden, dass auch das Berufsleben aus mehr als nur Arbeit besteht: Mit wem wird die Mittagspause verbracht? Wer hat schon Lust, immer allein zu sein? Wer hat schon die Kraft, sich alle paar Wochen einen neuen Freundeskreis aufzubauen?</p>
+      <p class="oc-author">Sarah, München</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">g</p>
+      <p>Zeit- und raumflexibel zu arbeiten, wo und wann auch immer man will – vom Laptop, Smartphone oder Tablet aus – nennt man digitales Nomadentum. Das mag für manche zwar etwas traurig klingen, nach Verlust der Heimat, aber es ist das einzige dem 21. Jahrhundert angemessene Arbeitsmodell.</p>
+      <p class="oc-author">Janice, Magdeburg</p>
+    </div>
+    <div class="opinion-card">
+      <p class="oc-label">h</p>
+      <p>Bei allen Vorzügen besteht doch die ständige Angst zu viel zu reisen und zu wenig zu schaffen. Es ist letztlich alles eine Frage des Charakters: Um sein eigener Chef zu sein, ist auf jeden Fall ein hohes Maß an Selbstorganisation und Selbstdisziplin notwendig.</p>
+      <p class="oc-author">Katharina, Stuttgart</p>
+    </div>
+  </div>
+
+  <div class="example-row">
+    <strong>Beispiel 0:</strong> Familie und Beruf kann man vereinbaren → <strong>a (Amelie)</strong>
+  </div>
+
+  <!-- Q22 -->
+  <div class="qb" id="qblock-t4-22">
+    <p class="qnum">Überschrift 22</p>
+    <p class="qtext">Sich zu Hause zu fühlen, ist wichtig</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-22">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q23 -->
+  <div class="qb" id="qblock-t4-23">
+    <p class="qnum">Überschrift 23</p>
+    <p class="qtext">Moderne Arbeitsgeräte ermöglichen neue Arbeitsformen und Lebensweisen</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-23">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q24 -->
+  <div class="qb" id="qblock-t4-24">
+    <p class="qnum">Überschrift 24</p>
+    <p class="qtext">Arbeiten ohne einen Vorgesetzten bringt Herausforderungen</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-24">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q25 -->
+  <div class="qb" id="qblock-t4-25">
+    <p class="qnum">Überschrift 25</p>
+    <p class="qtext">Leben als digitaler Nomade eignet sich besonders für Singles</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-25">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q26 -->
+  <div class="qb" id="qblock-t4-26">
+    <p class="qnum">Überschrift 26</p>
+    <p class="qtext">Wichtig ist der Austausch mit Kollegen auch außerhalb der Arbeit</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-26">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q27 -->
+  <div class="qb" id="qblock-t4-27">
+    <p class="qnum">Überschrift 27</p>
+    <p class="qtext">Qualitätssteigerung durch den Austausch unter Kollegen</p>
+    <div class="sel-wrap">
+      <select id="sel-t4-27">
+        <option value="">— Äußerung wählen —</option>
+        <option value="b">b (Eva)</option><option value="c">c (Inga)</option>
+        <option value="d">d (Steven)</option><option value="e">e (Jan)</option>
+        <option value="f">f (Sarah)</option><option value="g">g (Janice)</option>
+        <option value="h">h (Katharina)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TEIL 5 – Paragraphen / Überschriften (Aufgaben 28–30)
+     Studienordnung
+════════════════════════════════════════════════════ -->
+<div class="sec" id="sec-t5">
+  <p class="sec-kicker">Lesen · Teil 5</p>
+  <h2 class="sec-title">Studienordnung Theaterwissenschaft</h2>
+  <p class="sec-time">⏱ Vorgeschlagene Arbeitszeit: 6 Minuten</p>
+
+  <div class="instr">
+    <p>Sie lesen die Studienordnung der Universität Bremen. Welche Überschriften <strong>a bis h</strong> passen zu den Paragraphen <strong>28 bis 30</strong>? Vier Überschriften werden nicht gebraucht.</p>
+  </div>
+
+  <!-- Inhaltsverzeichnis -->
+  <div class="head-list">
+    <p class="hl-tag">Inhaltsverzeichnis (Überschriften a – h)</p>
+    <ul>
+      <li><b>a</b> Abschluss des Bachelorstudiums</li>
+      <li><b>b</b> Aufbau und Inhalte des Studiums</li>
+      <li><b>c</b> Studienbeginn</li>
+      <li><b>d</b> Studiendauer und Studienvolumen</li>
+      <li><b>e</b> Vermittlungsformen</li>
+      <li><b>f</b> Zugangsvoraussetzungen</li>
+      <li><b>g</b> Studienziele</li>
+      <li><b>h</b> Auslandsaufenthalt</li>
+    </ul>
+  </div>
+
+  <div class="example-row">
+    <strong>Beispiel § 0:</strong> „Das Studium kann nur zum Wintersemester aufgenommen werden." → <strong>c (Studienbeginn)</strong>
+  </div>
+
+  <!-- Q28 -->
+  <div class="qb" id="qblock-t5-28">
+    <p class="qnum">§ 28</p>
+    <p class="qtext">„Die allgemeine Qualifikation für das Studium wird durch ein Zeugnis der Hochschulzugangsberechtigung nachgewiesen. Fachspezifisch: der Nachweis von Kenntnissen in Englisch (B2) und einer weiteren modernen Fremdsprache (B1) oder Lateinkenntnissen jeweils vor Studienbeginn."</p>
+    <div class="sel-wrap">
+      <select id="sel-t5-28">
+        <option value="">— Überschrift wählen —</option>
+        <option value="a">a – Abschluss des Bachelorstudiums</option>
+        <option value="b">b – Aufbau und Inhalte des Studiums</option>
+        <option value="c">c – Studienbeginn</option>
+        <option value="d">d – Studiendauer und Studienvolumen</option>
+        <option value="e">e – Vermittlungsformen</option>
+        <option value="f">f – Zugangsvoraussetzungen</option>
+        <option value="g">g – Studienziele</option>
+        <option value="h">h – Auslandsaufenthalt</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q29 -->
+  <div class="qb" id="qblock-t5-29">
+    <p class="qnum">§ 29</p>
+    <p class="qtext">„(1) Die Regelstudienzeit umfasst sechs Semester. Der Gesamtumfang des studentischen Arbeitsaufwandes für das Bachelorstudium Theaterwissenschaft beträgt 180 Leistungspunkte. (2) Das Studium kann auch als Teilzeitstudium betrieben werden …"</p>
+    <div class="sel-wrap">
+      <select id="sel-t5-29">
+        <option value="">— Überschrift wählen —</option>
+        <option value="a">a – Abschluss des Bachelorstudiums</option>
+        <option value="b">b – Aufbau und Inhalte des Studiums</option>
+        <option value="c">c – Studienbeginn</option>
+        <option value="d">d – Studiendauer und Studienvolumen</option>
+        <option value="e">e – Vermittlungsformen</option>
+        <option value="f">f – Zugangsvoraussetzungen</option>
+        <option value="g">g – Studienziele</option>
+        <option value="h">h – Auslandsaufenthalt</option>
+      </select>
+    </div>
+  </div>
+  <!-- Q30 -->
+  <div class="qb" id="qblock-t5-30">
+    <p class="qnum">§ 30</p>
+    <p class="qtext">„– Vorlesungen (V) – Seminare (S) – Übungen (Ü) – Praktika (P) – Tutorien (Tut). Die Modulverantwortlichen können festlegen, dass eine Lernplattform begleitend zum Präsenzstudium für die Vermittlung von Lehrinhalten eingesetzt wird."</p>
+    <div class="sel-wrap">
+      <select id="sel-t5-30">
+        <option value="">— Überschrift wählen —</option>
+        <option value="a">a – Abschluss des Bachelorstudiums</option>
+        <option value="b">b – Aufbau und Inhalte des Studiums</option>
+        <option value="c">c – Studienbeginn</option>
+        <option value="d">d – Studiendauer und Studienvolumen</option>
+        <option value="e">e – Vermittlungsformen</option>
+        <option value="f">f – Zugangsvoraussetzungen</option>
+        <option value="g">g – Studienziele</option>
+        <option value="h">h – Auslandsaufenthalt</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+
+<!-- SUBMIT -->
+<div class="submit-area">
+  <button class="btn-sub" id="btn-check" onclick="checkAll()">
+    Testi Bitir &nbsp;/&nbsp; Lesen abschließen
+  </button>
+</div>
+
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="res-header">
+    <h2>Ergebnis · Lesen B2</h2>
+    <div class="score-big" id="res-pct">–%</div>
+    <p class="score-lbl" id="res-frac">– / 30 Punkte</p>
+  </div>
+  <div class="score-grid">
+    <div class="sc-card"><p class="scc-lbl">Teil 1</p><p class="scc-val" id="sc-t1">–</p><p class="scc-max">/ 9 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 2</p><p class="scc-val" id="sc-t2">–</p><p class="scc-max">/ 6 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 3</p><p class="scc-val" id="sc-t3">–</p><p class="scc-max">/ 6 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 4</p><p class="scc-val" id="sc-t4">–</p><p class="scc-max">/ 6 Punkte</p></div>
+    <div class="sc-card"><p class="scc-lbl">Teil 5</p><p class="scc-val" id="sc-t5">–</p><p class="scc-max">/ 3 Punkte</p></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ══════════════════════════════════
+// CEVAP ANAHTARI
+// ══════════════════════════════════
+const KEY = {
+  // Teil 1 – Personen (radio, value = a/b/c/d)
+  't1q1':'d', 't1q2':'a', 't1q3':'a', 't1q4':'d', 't1q5':'c',
+  't1q6':'b', 't1q7':'a', 't1q8':'b', 't1q9':'c',
+  // Teil 2 – Sätze (select, value = a-h)
+  't2-10':'c', 't2-11':'d', 't2-12':'f', 't2-13':'a', 't2-14':'e', 't2-15':'g',
+  // Teil 3 – MC (radio, value = a/b/c)
+  't3q16':'c', 't3q17':'a', 't3q18':'c', 't3q19':'a', 't3q20':'a', 't3q21':'b',
+  // Teil 4 – Überschriften (select, value = b-h)
+  't4-22':'c', 't4-23':'g', 't4-24':'h', 't4-25':'e', 't4-26':'f', 't4-27':'b',
+  // Teil 5 – Paragraphen (select, value = a-h)
+  't5-28':'f', 't5-29':'d', 't5-30':'e'
+};
+
+// Selects vs radios
+const SELECTS = new Set([
+  't2-10','t2-11','t2-12','t2-13','t2-14','t2-15',
+  't4-22','t4-23','t4-24','t4-25','t4-26','t4-27',
+  't5-28','t5-29','t5-30'
+]);
+
+const GROUPS = {
+  t1: ['t1q1','t1q2','t1q3','t1q4','t1q5','t1q6','t1q7','t1q8','t1q9'],
+  t2: ['t2-10','t2-11','t2-12','t2-13','t2-14','t2-15'],
+  t3: ['t3q16','t3q17','t3q18','t3q19','t3q20','t3q21'],
+  t4: ['t4-22','t4-23','t4-24','t4-25','t4-26','t4-27'],
+  t5: ['t5-28','t5-29','t5-30']
+};
+
+function getUserVal(key) {
+  if (SELECTS.has(key)) {
+    const el = document.getElementById('sel-' + key);
+    return el ? el.value : '';
+  }
+  const el = document.querySelector(`input[name="${key}"]:checked`);
+  return el ? el.value : '';
+}
+
+function checkAll() {
+  let total = 0;
+  const gs = {t1:0, t2:0, t3:0, t4:0, t5:0};
+
+  for (const [key, correct] of Object.entries(KEY)) {
+    const user = getUserVal(key);
+    const ok = user !== '' && user === correct;
+    if (ok) total++;
+
+    for (const [grp, keys] of Object.entries(GROUPS)) {
+      if (keys.includes(key)) { if (ok) gs[grp]++; break; }
+    }
+
+    // Find suffix for block id
+    // key examples: t1q1 → qblock-t1-1 | t2-10 → qblock-t2-10 | t3q16 → qblock-t3-16 | t4-22 → qblock-t4-22 | t5-28 → qblock-t5-28
+    let blockId;
+    if (key.startsWith('t1q')) blockId = 'qblock-t1-' + key.replace('t1q','');
+    else if (key.startsWith('t2-')) blockId = 'qblock-t2-' + key.replace('t2-','');
+    else if (key.startsWith('t3q')) blockId = 'qblock-t3-' + key.replace('t3q','');
+    else if (key.startsWith('t4-')) blockId = 'qblock-t4-' + key.replace('t4-','');
+    else if (key.startsWith('t5-')) blockId = 'qblock-t5-' + key.replace('t5-','');
+
+    const block = document.getElementById(blockId);
+    if (!block) continue;
+
+    // Highlight
+    if (SELECTS.has(key)) {
+      const sel = document.getElementById('sel-' + key);
+      if (sel) {
+        sel.classList.remove('ok-ans','err-ans');
+        sel.classList.add(ok ? 'ok-ans' : 'err-ans');
+      }
+    } else {
+      block.querySelectorAll('.opt-p').forEach(lbl => {
+        const r = lbl.querySelector('input[type=radio]');
+        if (!r) return;
+        lbl.classList.remove('ok-ans','err-ans');
+        if (r.value === correct) lbl.classList.add('ok-ans');
+        else if (r.checked) lbl.classList.add('err-ans');
+      });
+    }
+
+    // Badge
+    const old = block.querySelector('.q-badge');
+    if (old) old.remove();
+    const badge = document.createElement('span');
+    badge.className = 'q-badge ' + (ok ? 'ok' : 'err');
+    badge.textContent = ok ? '✓ Richtig' : '✗ Falsch';
+    block.appendChild(badge);
+  }
+
+  const maxQ = Object.keys(KEY).length; // 30
+  const pct  = Math.round(total / maxQ * 100);
+
+  const res = document.getElementById('results');
+  res.classList.add('visible');
+  document.getElementById('res-pct').textContent  = pct + '%';
+  document.getElementById('res-frac').textContent = total + ' / ' + maxQ + ' Punkte';
+  document.getElementById('sc-t1').textContent = gs.t1;
+  document.getElementById('sc-t2').textContent = gs.t2;
+  document.getElementById('sc-t3').textContent = gs.t3;
+  document.getElementById('sc-t4').textContent = gs.t4;
+  document.getElementById('sc-t5').textContent = gs.t5;
+
+  res.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  document.querySelectorAll('input[type=radio], select').forEach(el => el.disabled = true);
+  const btn = document.getElementById('btn-check');
+  btn.disabled = true;
+  btn.textContent = '✓ Lesen abgeschlossen';
+}
+</script>
+</body>
+</html>
